@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Painel de administração do KageStream." />
+    <meta name="theme-color" content="#0b0c10" />
+    <title>Painel de Administração — KageStream</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css?v=7" />
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+    <style>.admin-real-analytics{grid-column:1 / -1}.real-analytics-card{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:24px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,rgba(242,132,60,.14),rgba(14,15,19,.72))}.real-analytics-card strong{display:block;font-size:16px}.real-analytics-card span{display:block;margin-top:6px;color:var(--muted);font-size:12px}.real-analytics-card .text-link{display:inline-flex;flex:0 0 auto;align-items:center;padding:11px 15px;border-radius:9px;background:var(--accent);color:#1b120d;font-weight:800;font-size:12px}.admin-auth-screen{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 20% 0,rgba(242,132,60,.22),transparent 42%),#0e0f13}.admin-auth-screen[hidden]{display:none}.admin-auth-card{width:min(100%,420px);padding:30px;border:1px solid var(--line);border-radius:16px;background:#17181e;box-shadow:0 24px 80px #0009}.admin-auth-card h1{margin:8px 0}.admin-auth-card p{color:var(--muted)}.admin-auth-card label{display:block;margin:22px 0 8px;font-weight:700}.admin-auth-card input{width:100%;padding:13px;border:1px solid var(--line);border-radius:9px;background:#0e0f13;color:var(--text)}.admin-auth-card button{width:100%;margin-top:18px}.admin-auth-error{color:#ff9d7a!important}.admin-locked{overflow:hidden}.admin-locked .site-header,.admin-locked .admin-main,.admin-locked .site-footer{visibility:hidden}.admin-publish-notice{margin:0 0 22px;padding:18px 20px;border:1px solid rgba(242,132,60,.45);border-radius:12px;background:rgba(242,132,60,.09)}.admin-publish-notice h2{margin:0 0 10px;font-size:16px}.admin-publish-notice ol{margin:0;padding-left:20px;color:var(--muted)}.admin-publish-notice li+li{margin-top:7px}.admin-publish-notice strong{color:var(--text)}@media(max-width:600px){.real-analytics-card{align-items:flex-start;flex-direction:column}.real-analytics-card .text-link{width:100%;justify-content:center}}</style>
+  </head>
+  <body class="admin-page admin-locked">
+    <div class="admin-auth-screen" id="admin-auth" role="dialog" aria-modal="true" aria-labelledby="admin-auth-title">
+      <form class="admin-auth-card" id="admin-auth-form">
+        <p class="eyebrow">ÁREA RESTRITA</p>
+        <h1 id="admin-auth-title">Acesso administrativo</h1>
+        <p>Digite a senha para abrir o painel KageStream.</p>
+        <label for="admin-email">E-mail do administrador</label>
+        <input id="admin-email" type="email" autocomplete="username" required placeholder="admin@exemplo.com" />
+        <label for="admin-password">Senha administrativa</label>
+        <input id="admin-password" type="password" autocomplete="current-password" required autofocus />
+        <p class="admin-auth-error" id="admin-auth-error" role="alert" hidden>Senha incorreta.</p>
+        <button class="button button-primary" type="submit">Entrar no painel</button>
+      </form>
+    </div>
+    <header class="site-header admin-header">
+      <form class="search-form admin-search" role="search"><label class="sr-only" for="admin-search">Buscar no painel</label><input id="admin-search" type="search" placeholder="Buscar no painel..." /><button type="button" aria-label="Buscar">⌕</button></form><div class="admin-user-tools"><button class="admin-bell" type="button" aria-label="Notificações">♧<span></span></button><div class="admin-avatar">J</div><span class="admin-user-name">Administrador⌄</span><a class="button button-ghost" href="index.html">← Home</a></div>
+    </header>
+
+    <main class="admin-main">
+      <aside class="admin-sidebar"><a class="brand" href="index.html#top" aria-label="KageStream início"><span class="brand-mark">K</span><span>Kage<span>Stream</span></span></a><small>VISÃO GERAL</small><nav aria-label="Menu administrativo"><a class="active" href="#dashboard"><b>⌂</b><span>Dashboard</span></a><a href="#catalog-admin"><b>▦</b><span>Catálogo</span></a><a href="#admin"><b>▶</b><span>Episódios</span></a><a href="#banners"><b>▣</b><span>Banners</span></a><a href="#users"><b>♙</b><span>Usuários</span></a><a href="#comments"><b>☷</b><span>Comentários</span></a><a href="#stats"><b>⌁</b><span>Estatísticas</span></a><a href="#settings"><b>⚙</b><span>Configurações</span></a></nav></aside>
+      <div class="admin-workspace">
+      <!-- DEMO ESTÁTICO: métricas, audiência, usuários, comentários e atividade serão ligados a um banco quando o backend existir. -->
+      <!-- DEMO ESTÁTICO: métricas, audiência, usuários, comentários e atividade serão ligados a um banco quando o backend existir. -->
+      <section class="admin-dashboard-section" id="dashboard"><div class="admin-page-heading"><div><p class="eyebrow">PAINEL ADMINISTRATIVO</p><h1>Dashboard geral</h1><p>Visão geral da plataforma KageStream</p></div><span class="static-badge" id="dashboard-source">● Dados locais do navegador</span></div><div class="admin-dashboard"><article class="metric-card"><div class="metric-icon">▷</div><span>Animes cadastrados</span><strong id="metric-anime-count">—</strong><em id="metric-anime-change">Catálogo local</em></article><article class="metric-card"><div class="metric-icon">▱</div><span>Episódios com vídeo</span><strong id="metric-episode-count">—</strong><em id="metric-episode-change">videos.js + localStorage</em></article><article class="metric-card"><div class="metric-icon">♙</div><span>Usuários ativos</span><strong id="metric-user-count">—</strong><em id="metric-user-change">Requer backend/analytics</em></article><article class="metric-card"><div class="metric-icon">◉</div><span>Visualizações locais</span><strong id="metric-view-count">—</strong><em id="metric-view-change">Plays neste navegador</em></article></div><div class="admin-dashboard-grid"><article class="admin-panel"><h2>Crescimento de audiência</h2><p class="panel-subtitle">Plays locais nos últimos 30 dias</p><div class="chart" id="audience-chart"><svg viewBox="0 0 600 180" preserveAspectRatio="none" aria-label="Gráfico de plays locais"><polyline id="audience-line" points="0,160 600,160" /></svg><span class="chart-empty" id="audience-empty">Nenhum play registrado ainda</span></div><div class="chart-labels"><span>30 dias atrás</span><span>15 dias</span><span>Hoje</span></div></article><article class="admin-panel"><h2>Resumo da plataforma</h2><p class="panel-subtitle">Estado dos dados disponíveis</p><div class="checklist" id="platform-checklist"><div><i>✓</i>Catálogo local carregado</div><div><i>✓</i>Vídeos cadastrados disponíveis</div><div><i>!</i>Usuários globais: backend necessário</div></div></article><article class="admin-panel"><h2>Atividade recente</h2><p class="panel-subtitle">Últimos eventos registrados neste navegador</p><div class="activity-list" id="activity-list"><div class="activity-item"><div class="activity-avatar"></div><div>Nenhuma atividade local<span>Abra um anime e inicie um episódio para registrar um play</span></div></div></div></article><article class="admin-panel admin-real-analytics" id="stats"><h2>Estatísticas reais</h2><p class="panel-subtitle">Dados ao vivo do Umami Cloud · somente leitura</p><div class="real-analytics-card"><div><strong>Analytics real conectado</strong><span>O Umami bloqueia a incorporação direta, então o painel abre em uma aba segura.</span></div><a class="text-link" href="https://cloud.umami.is/share/yj1ndqAQ1E0DhOLF" target="_blank" rel="noopener">Abrir estatísticas reais →</a></div></article></div></section>
+      <section class="content-section admin-section" id="admin">
+        <div class="section-heading"><div><p class="eyebrow">PAINEL DE ADMINISTRAÇÃO</p><h1>Cadastrar e corrigir vídeos</h1></div><button class="button button-ghost" id="export-videos" type="button">Exportar JSON</button></div>
+        <div class="admin-warning">Use este painel para corrigir o anime, o episódio ou o código iframe. Os dados ficam salvos somente neste navegador.</div>
+        <div class="admin-publish-notice" role="note"><h2>Como publicar o catálogo</h2><ol><li>Cadastre ou edite o anime e os episódios neste painel.</li><li>Clique em <strong>Exportar catálogo</strong> ou exporte o <code>catalogo.js</code> conforme o botão disponível.</li><li>Substitua o arquivo exportado no repositório GitHub.</li><li>Faça commit e aguarde alguns minutos pela atualização do GitHub Pages.</li></ol><p><strong>Importante:</strong> o cadastro local não altera o site público até o arquivo exportado ser commitado.</p></div>
+        <form class="admin-form" id="admin-form">
+          <label for="admin-anime-id">ID do anime no MyAnimeList</label><input id="admin-anime-id" type="number" min="1" required placeholder="Ex.: 51064" />
+          <label for="admin-episode">Número do episódio</label><input id="admin-episode" type="number" min="1" required placeholder="Ex.: 1" />
+          <label for="admin-type">Tipo de vídeo</label><select id="admin-type"><option value="mp4">MP4 direto</option><option value="m3u8">M3U8 / HLS</option><option value="iframe">Iframe externo</option></select>
+          <label for="admin-src">Código iframe ou URL autorizada</label><textarea id="admin-src" rows="5" required placeholder="Cole aqui o código completo do iframe ou uma URL direta .mp4/.m3u8"></textarea>
+          <button class="button button-primary" type="submit">Salvar vídeo</button>
+        </form>
+        <div class="admin-list-wrap"><div class="episode-header"><h2>Vídeos cadastrados</h2><button class="text-button" id="clear-videos" type="button">Limpar todos</button></div><div class="admin-list" id="admin-list"></div></div>
+      </section>
+
+      <section class="content-section catalog-wizard" id="catalog-admin">
+        <div class="section-heading"><div><p class="eyebrow">CATÁLOGO</p><h2>Cadastrar novo anime</h2></div><button class="button button-ghost" id="export-catalog" type="button">Exportar catálogo</button></div>
+        <div class="wizard-steps"><span class="active">1. Anime</span><span>2. Aparência</span><span>3. Episódio</span></div>
+        <form class="catalog-form" id="catalog-form">
+          <div class="form-step"><h3>1. Informações principais</h3><p class="muted-copy">Preencha os dados que aparecerão no card e na página de detalhes.</p><div class="form-grid"><label>Nome do anime<input id="catalog-title" required placeholder="Ex.: Black Clover" /></label><label>ID no MyAnimeList<input id="catalog-mal-id" type="number" min="1" required placeholder="Ex.: 34798" /></label><label>Ano de lançamento<input id="catalog-year" type="number" min="1900" max="2100" required placeholder="Ex.: 2017" /></label><label>Nota<input id="catalog-score" type="number" min="0" max="10" step="0.1" placeholder="Ex.: 8.1" /></label><label class="full-field">Tags / gêneros<input id="catalog-genres" placeholder="Ação, Fantasia, Shounen" /></label><label class="full-field">Sinopse<textarea id="catalog-synopsis" rows="4" placeholder="Escreva uma breve sinopse..."></textarea></label></div></div>
+          <div class="form-step"><h3>2. Imagens</h3><p class="muted-copy">A capa aparece nos cards e o banner no destaque.</p><div class="form-grid"><label>URL da capa<input id="catalog-cover" type="url" required placeholder="https://.../capa.jpg" /></label><label>URL do banner<input id="catalog-banner" type="url" placeholder="https://.../banner.jpg" /></label></div><div class="catalog-preview" id="catalog-preview"><span>Prévia da capa</span></div></div>
+          <div class="form-step"><h3>3. Primeiro episódio</h3><p class="muted-copy">Cole uma URL direta ou o código completo de um iframe autorizado.</p><div class="form-grid"><label>Número do episódio<input id="catalog-episode" type="number" min="1" value="1" required /></label><label>Tipo de player<select id="catalog-video-type"><option value="iframe">Iframe externo</option><option value="mp4">MP4 direto</option><option value="m3u8">M3U8 / HLS</option></select></label><label class="full-field">Código iframe ou URL autorizada<textarea id="catalog-video-src" rows="5" required placeholder="Cole aqui o código completo do iframe ou uma URL direta .mp4/.m3u8"></textarea></label></div></div>
+          <button class="button button-primary" type="submit">Salvar anime e episódio</button>
+        </form>
+        <div class="catalog-list" id="catalog-list"></div>
+      </section>
+      </div>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <footer class="site-footer"><div class="brand"><span class="brand-mark">K</span><span>Kage<span>Stream</span></span></div><p>Painel local de administração.</p></footer>
+    <script src="videos.js?v=6"></script><script src="catalogo.js?v=1"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js?v=1"></script><script src="db.js?v=1"></script><script src="app.js?v=19"></script><script defer src="https://cloud.umami.is/script.js" data-website-id="85681ccf-8569-413c-8c73-080b7ec7d2c8"></script>
+  </body>
+</html>
