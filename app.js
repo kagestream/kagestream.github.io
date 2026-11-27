@@ -55,14 +55,32 @@ const favorites = () => storage.get('kage-favorites');
 const history = () => storage.get('kage-history');
 const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
-async function api(path, retries = 2) {
-  for (let attempt = 0; attempt <= retries; attempt += 1) {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 8000);
-    try { const response = await fetch(`${API}${path}`, { signal: controller.signal }); if (!response.ok) throw new Error(`API ${response.status}`); return await response.json(); }
-    catch (error) { if (attempt === retries) throw error; await sleep(900 * (attempt + 1)); }
-    finally { clearTimeout(timeout); }
-  }
+async function fetchJikan(url, { timeout = 4000, ttl = 6 * 60 * 60 * 1000 } = {}) {
+  const key = `jikan:${url}`;
+  try {
+    const cached = JSON.parse(localStorage.getItem(key));
+    if (cached && Date.now() - cached.t < ttl) return cached.d;
+  } catch {}
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeout);
+  try {
+    const response = await fetch(url, { signal: controller.signal });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    try { localStorage.setItem(key, JSON.stringify({ t: Date.now(), d: data })); } catch {}
+    return data;
+  } catch {
+    try {
+      const cached = JSON.parse(localStorage.getItem(key));
+      if (cached) return cached.d;
+    } catch {}
+    return null;
+  } finally { clearTimeout(timer); }
+}
+async function api(path) {
+  const data = await fetchJikan(`${API}${path}`);
+  if (!data) throw new Error('Jikan indisponível');
+  return data;
 }
 
 function showToast(message) { const toast = $('#toast'); toast.textContent = message; toast.classList.add('show'); clearTimeout(showToast.timer); showToast.timer = setTimeout(() => toast.classList.remove('show'), 2800); }
