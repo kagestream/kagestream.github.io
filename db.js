@@ -1,7 +1,17 @@
 (function initKageDatabase() {
   const config = window.KAGE_CONFIG || {};
-  const configured = Boolean(window.supabase && config.url && config.anonKey && !config.url.includes('SEU-PROJETO') && !config.anonKey.includes('SUA_CHAVE'));
-  const client = configured ? window.supabase.createClient(config.url, config.anonKey) : null;
+  const configured = Boolean(config.url && config.anonKey && !config.url.includes('SEU-PROJETO') && !config.anonKey.includes('SUA_CHAVE'));
+  const client = configured && window.supabase ? window.supabase.createClient(config.url, config.anonKey) : null;
+
+  async function restCatalogo() {
+    if (!configured) return [];
+    const response = await fetch(`${config.url}/rest/v1/series?select=*,episodios(*)&order=criado_em.desc`, {
+      headers: { apikey: config.anonKey, Authorization: `Bearer ${config.anonKey}` }
+    });
+    if (!response.ok) throw new Error(`Supabase REST ${response.status}`);
+    const data = await response.json();
+    return (data || []).map(series => ({ ...series, episodios: (series.episodios || []).sort((a, b) => a.numero - b.numero) }));
+  }
 
   function paraEmbed(url) {
     const value = String(url || '').trim();
@@ -13,7 +23,7 @@
   }
 
   async function listarCatalogo() {
-    if (!client) return [];
+    if (!client) return restCatalogo();
     const { data, error } = await client.from('series').select('*, episodios(*)').order('criado_em', { ascending: false });
     if (error) throw error;
     return (data || []).map(series => ({ ...series, episodios: (series.episodios || []).sort((a, b) => a.numero - b.numero) }));
