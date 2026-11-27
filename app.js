@@ -114,11 +114,16 @@ async function loadHome() {
   if (!$('#season-grid')) return;
   ['season-grid', 'popular-grid', 'rated-grid', 'new-grid'].forEach(id => setSkeletons($(`#${id}`), id === 'new-grid' ? 8 : 6));
   try {
-    const [seasonData, popularData, ratedData, remoteData] = await Promise.all([api('/seasons/now?limit=12'), api('/top/anime?limit=12'), api('/top/anime?filter=favorite&limit=12'), window.kageDB?.listarCatalogo?.() || Promise.resolve([])]);
+    const [seasonData, popularData, ratedData, remoteData] = await Promise.all([
+      api('/seasons/now?limit=12').catch(() => ({ data: [] })),
+      api('/top/anime?limit=12').catch(() => ({ data: [] })),
+      api('/top/anime?filter=favorite&limit=12').catch(() => ({ data: [] })),
+      window.kageDB?.listarCatalogo?.().catch(() => []) || Promise.resolve([])
+    ]);
     window.KAGE_REMOTE_CATALOG = remoteData || [];
-    const season = remember(seasonData.data.map(normalize)); const registered = remember([...remoteAnimeLibrary(remoteData), ...catalogAnimeLibrary()]); const radar = remember([PINNED_ANIME, ...registered, ...season.filter(item => item.id !== PINNED_ANIME.id)]); const popular = remember(popularData.data.map(normalize)); const rated = remember(ratedData.data.map(normalize));
+    const season = remember((seasonData.data || []).map(normalize)); const registered = remember([...remoteAnimeLibrary(remoteData), ...catalogAnimeLibrary()]); const radar = remember([PINNED_ANIME, ...registered, ...season.filter(item => item.id !== PINNED_ANIME.id)]); const popular = remember((popularData.data || []).map(normalize)); const rated = remember((ratedData.data || []).map(normalize));
     renderRow('season-grid', radar); renderRow('popular-grid', popular); renderRow('rated-grid', rated); renderGrid('new-grid', radar.slice().reverse());
-    const hero = season[0] || popular[0]; if (hero) setHero(hero);
+    const hero = season[0] || popular[0] || registered[0] || PINNED_ANIME; if (hero) setHero(hero);
   } catch { ['season-grid', 'popular-grid', 'rated-grid', 'new-grid'].forEach(id => { $(`#${id}`).innerHTML = '<div class="empty-state">A Jikan demorou para responder. Recarregue a página em alguns segundos.</div>'; }); $('#hero-title').textContent = 'Seu próximo anime começa aqui'; $('#hero-copy').textContent = 'Não foi possível carregar o destaque agora.'; }
   refreshRadarWithCustomAnime();
   renderPersonalSections();
