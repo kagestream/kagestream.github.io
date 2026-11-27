@@ -7,7 +7,7 @@ Catálogo estático de animes para GitHub Pages. As informações de anime são 
 1. Abra `admin.html` e entre com a senha definida no topo de `app.js`.
 2. Cadastre ou edite o anime e seus episódios. Os dados ficam no `localStorage` deste navegador.
 3. Use o botão de exportação para baixar o catálogo (`catalogo.js`, quando aplicável).
-4. Substitua o arquivo exportado no repositório `anime-naukauki`.
+4. Substitua o arquivo exportado no repositório `kagestream/kagestream.github.io`.
 5. Faça commit e aguarde a propagação do GitHub Pages.
 
 Exportar o arquivo não publica automaticamente. O site público só muda depois que o arquivo é commitado no repositório.
