@@ -39,8 +39,10 @@
   async function estaLogado() { if (!client) return false; const { data } = await client.auth.getSession(); return Boolean(data.session); }
   async function salvarSerie(payload) { const { data, error } = await client.from('series').insert(payload).select().single(); if (error) throw error; return data; }
   async function salvarEpisodio(payload) { if (!paraEmbed(payload.video_url)) throw new Error('Use um link do YouTube ou Vimeo.'); const { data, error } = await client.from('episodios').insert(payload).select().single(); if (error) throw error; return data; }
+  async function atualizarSerie(id, payload) { if (!client) throw new Error('O Supabase Auth precisa estar carregado para editar.'); const { data, error } = await client.from('series').update(payload).eq('id', id).select().single(); if (error) throw error; return data; }
+  async function atualizarEpisodio(id, payload) { if (!client) throw new Error('O Supabase Auth precisa estar carregado para editar.'); if (!paraEmbed(payload.video_url)) throw new Error('Use um link do YouTube ou Vimeo.'); const { data, error } = await client.from('episodios').update(payload).eq('id', id).select().single(); if (error) throw error; return data; }
   async function removerSerie(id) { const { error } = await client.from('series').delete().eq('id', id); if (error) throw error; }
   async function removerEpisodio(id) { const { error } = await client.from('episodios').delete().eq('id', id); if (error) throw error; }
 
-  window.kageDB = { client, configured, paraEmbed, listarCatalogo, entrar, sair, estaLogado, salvarSerie, salvarEpisodio, removerSerie, removerEpisodio };
+  window.kageDB = { client, configured, paraEmbed, listarCatalogo, entrar, sair, estaLogado, salvarSerie, salvarEpisodio, atualizarSerie, atualizarEpisodio, removerSerie, removerEpisodio };
 })();
